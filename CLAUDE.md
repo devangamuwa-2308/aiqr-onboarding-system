@@ -35,7 +35,7 @@ A business owner picks their industry, types their business name (it appears liv
 - `SV` = supported services. **Only show features the real product supports.**
 
 ## Brand / design rules
-- Light theme uses powder blue `#8DB9F0` as `--pri` (navy text `#0B2545`, `--deep:#2D63A8`, `--acc` rgb for tints); dark theme keeps mint. The phone screen always keeps the mint AIQR page.
+- Light theme is powder blue: backgrounds fade from pale blue to `#8DB9F0`, buttons and highlights use darker shades (`--pri:#3C74BE` with white text, `--deep:#24569A`, `--acc` rgb for tints); dark theme keeps mint. The phone screen always keeps the mint AIQR page.
 - Brand colours: primary mint `#00FDA1` (`--pri`, buttons and highlights, always with dark text `#062A1D`), secondary cream `#F7EECA` (`--sec`, light backgrounds and dark-theme text). Darker mint `#00805A` (`--deep`) for text and icons on light backgrounds. Dark theme on deep green-black with mint glows.
 - Mostly visual, little text. Soft shadows. No emoji icons. No revenue or growth claims, no fake testimonials or ratings.
 - Mobile first (375–390px): no horizontal overflow, 44px touch targets, 16px+ inputs.
