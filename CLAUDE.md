@@ -41,7 +41,7 @@ A business owner picks their industry, types their business name (it appears liv
 - Mobile first (375–390px): no horizontal overflow, 44px touch targets, 16px+ inputs.
 
 ## Open items
-0. Real photos for the `EXTRA` sample items (they show the shop picture for now).
+0. Real photos for the `EXTRA` sample items: put 4 photos per industry in `items/<id>/1.webp`–`4.webp` (EXTRA item order) and add `<id>:1` to `PHOTOS`. Until then they show the shop picture. Free photo sites refused downloads from the cloud server (Unsplash needs a key; Openverse and Wikimedia rate-limited it).
 1. Set `PAY_URL` (payment page, adds `?plan=&amount=&category=&name=`) and `CALL_NUMBER` at the top of the script, and each plan's video link in `PLANS[].v`. Connect the Create My AIQR form to a backend (form data is only in the visitor's browser for now). `SETUP_URL` and the old summary sheet are unused.
 2. Car Wash problems and every industry's problem `lines[]` are drafts for the owner to review.
 
