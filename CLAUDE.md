@@ -1,0 +1,44 @@
+# AI QR – cinematic business onboarding
+
+## What this is
+A mobile-first onboarding journey for **AI QR** (Amuwa's one-QR product: one QR stand that links a business's Google reviews, booking, WhatsApp, calling, maps, Instagram, Facebook, website and social links).
+A business owner picks their industry, types their business name (it appears live on their shop's signboard), watches their problem story, tries a phone demo, compares before/after and lands on a personalised sign-up CTA.
+
+## Where it lives
+- This repo: `devangamuwa-2308/aiqr-onboarding-system`. The app is at the repo root (`index.html`), so any static host serves it as is.
+- A copy also lives in `devangamuwa-2308/amuwawebsite` on branch `aiqr-onboarding`, folder `aiqr-onboarding/` (Vercel previews of the Amuwa site). **Do not merge that branch to the Amuwa site's `main` without explicit approval from Apurva and Devang.**
+
+## Files
+- `index.html`: the whole app. HTML + CSS + vanilla JS, no build step, no dependencies.
+- `aiqr-logo.webp`: AIQR gradient emblem (header, QR stand, favicon).
+- `shops/day/<name>.webp`, `shops/night/<name>.webp`: 18 storefronts (light and dark versions, 900×900).
+- `README.md`: setup notes.
+
+## Constraints
+- If hosted on the Amuwa site, its `vercel.json` sets a strict CSP: only self-hosted scripts, styles and images plus inline code. Don't add CDN scripts, web fonts or remote images. The page uses the system font stack (SF Pro / Inter / system-ui) and Georgia for the welcome headline and signboards.
+
+## Architecture (inside index.html)
+- **7 scenes** `<section class="scene" id="s0">` to `s6`: 0 Welcome · 1 Choose business · 2 Personalise · 3 Problem story · 4 One QR, multiple solutions (hub + phone demo) · 5 Before vs after · 6 Final CTA.
+- Each scene has its own `<style>` block above its HTML. Shared tokens are in `:root` (Sage & Oat palette) and `[data-theme=dark]` overrides.
+- Navigation: `go(i)`, `next()`, `chrome()`, `enter[i]` per scene, `can(i)` gates scene 2+ (industry) and 3+ (valid name). Only Back/Next, the progress bar and arrow keys change scenes (no wheel or swipe paging).
+- State: `S = {scene, ind, name}` saved to `localStorage` key `aiqr-onb`. Theme saved in `aiqr-theme` (`dark` default, `light`).
+- Timed animations use `later(fn, ms)`; `clearT()` cancels them. `RM` = prefers-reduced-motion.
+
+## Industry configuration
+- `IND` array: one object per industry: `id, shop, name, sample, book, problems[] {i, t, s}, lines[]` (hotel still has the older `c/o/draw()` vector drawing because it has no storefront).
+- `shop` names a picture in `shops/`. `SHOP[name].day|night = {b:[x,y,w,h] sign box in % of the picture, t/m/e plate colours, f letter colour}`. The customer's name is painted on that sign; category cards show it blank.
+- Dark theme uses night storefronts everywhere; light theme uses day storefronts, and night ones in the problem story.
+- `SV` = supported services. **Only show features the real product supports.**
+
+## Brand / design rules
+- Sage & Oat: oat `#F6F4EC`, sage `#4F6B52`, light sage `#7E9C7C`, ink `#26332B`, muted `#56665A`; dark theme on warm charcoal with gold highlights.
+- Mostly visual, little text. Soft shadows. No emoji icons. No revenue or growth claims, no fake testimonials or ratings.
+- Mobile first (375–390px): no horizontal overflow, 44px touch targets, 16px+ inputs.
+
+## Open items
+1. Set `SETUP_URL` at the top of the script (CTA adds `?category=&name=`).
+2. Hotel needs a storefront picture.
+3. Problem lines for Creative Studio, Footwear, Hardware and Sweet Shop are drafts (the other new industries were researched).
+
+## How to check changes
+Open `index.html` through a local server (`python3 -m http.server`) and click through all 7 scenes at 390×844 and 1440×900, in light and dark, with reduced motion on. Watch for console errors and horizontal overflow.
