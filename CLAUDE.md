@@ -20,7 +20,7 @@ A business owner picks their industry, types their business name (it appears liv
 
 ## Architecture (inside index.html)
 - **6 scenes** `<section class="scene" id="s0">` to `s5`: 0 Welcome · 1 Choose business · 2 Personalise · 3 Problem story (full-bleed night storefront, tap a problem chip to open a "Sound familiar?" card with "The AIQR fix" from `fixText()` and a "See it on the phone" button that opens that service in scene 4) · 4 One QR, multiple solutions (hub + phone demo; the scan plays by itself, then the AIQR page shows brand tiles and the industry button) · 5 Final CTA ("Packages" opens the `#pk` overlay with the three `PLANS`, a blank video frame under each, then a payment summary; "Call us" dials `CALL_NUMBER`). (The before/after compare scene was removed on request.)
-- Each scene has its own `<style>` block above its HTML. Shared tokens are in `:root` (Sage & Oat palette) and `[data-theme=dark]` overrides.
+- Each scene has its own `<style>` block above its HTML. Shared tokens are in `:root` (mint and cream palette) and `[data-theme=dark]` overrides.
 - Navigation: `go(i)`, `next()`, `chrome()`, `enter[i]` per scene, `can(i)` gates scene 2+ (industry) and 3+ (valid name). Only Back/Next, the progress bar and arrow keys change scenes (no wheel or swipe paging).
 - State: `S = {scene, ind, name}` saved to `localStorage` key `aiqr-onb`. Theme saved in `aiqr-theme` (`dark` default, `light`).
 - Timed animations use `later(fn, ms)`; `clearT()` cancels them. `RM` = prefers-reduced-motion.
@@ -33,7 +33,7 @@ A business owner picks their industry, types their business name (it appears liv
 - `SV` = supported services. **Only show features the real product supports.**
 
 ## Brand / design rules
-- Sage & Oat: oat `#F6F4EC`, sage `#4F6B52`, light sage `#7E9C7C`, ink `#26332B`, muted `#56665A`; dark theme on warm charcoal with gold highlights.
+- Brand colours: primary mint `#00FDA1` (`--pri`, buttons and highlights, always with dark text `#062A1D`), secondary cream `#F7EECA` (`--sec`, light backgrounds and dark-theme text). Darker mint `#00805A` (`--deep`) for text and icons on light backgrounds. Dark theme on deep green-black with mint glows.
 - Mostly visual, little text. Soft shadows. No emoji icons. No revenue or growth claims, no fake testimonials or ratings.
 - Mobile first (375–390px): no horizontal overflow, 44px touch targets, 16px+ inputs.
 
