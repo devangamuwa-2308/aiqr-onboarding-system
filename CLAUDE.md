@@ -18,7 +18,7 @@ A business owner picks their industry, types their business name (it appears liv
 - If hosted on the Amuwa site, its `vercel.json` sets a strict CSP: only self-hosted scripts, styles and images plus inline code. Don't add CDN scripts, web fonts or remote images. The page uses the system font stack (SF Pro / Inter / system-ui) and Georgia for the welcome headline and signboards.
 
 ## Architecture (inside index.html)
-- **7 scenes** `<section class="scene" id="s0">` to `s6`: 0 Welcome · 1 Choose business · 2 Personalise · 3 Problem story (full-bleed night storefront, tap a problem chip to open a "Sound familiar?" card) · 4 One QR, multiple solutions (hub + phone demo) · 5 Before vs after · 6 Final CTA.
+- **7 scenes** `<section class="scene" id="s0">` to `s6`: 0 Welcome · 1 Choose business · 2 Personalise · 3 Problem story (full-bleed night storefront, tap a problem chip to open a "Sound familiar?" card with "The AIQR fix" from `fixText()` and a "See it on the phone" button that opens that service in scene 4) · 4 One QR, multiple solutions (hub + phone demo; the scan plays by itself, then the AIQR page shows brand tiles and the industry button) · 5 Before vs after · 6 Final CTA.
 - Each scene has its own `<style>` block above its HTML. Shared tokens are in `:root` (Sage & Oat palette) and `[data-theme=dark]` overrides.
 - Navigation: `go(i)`, `next()`, `chrome()`, `enter[i]` per scene, `can(i)` gates scene 2+ (industry) and 3+ (valid name). Only Back/Next, the progress bar and arrow keys change scenes (no wheel or swipe paging).
 - State: `S = {scene, ind, name}` saved to `localStorage` key `aiqr-onb`. Theme saved in `aiqr-theme` (`dark` default, `light`).
@@ -28,6 +28,7 @@ A business owner picks their industry, types their business name (it appears liv
 - `IND` array: one object per industry: `id, shop, name, sample, book, problems[] {i, t, s, c (chip label), d (card description)}, lines[]` (hotel still has the older `c/o/draw()` vector drawing because it has no storefront).
 - `shop` names a picture in `shops/`. `SHOP[name].day|night = {b:[x,y,w,h] sign box in % of the picture, t/m/e plate colours, f letter colour}`. The customer's name is painted on that sign; category cards show it blank.
 - Dark theme uses night storefronts everywhere; light theme uses day storefronts, and night ones in the problem story.
+- `EXTRA[id]` = the industry button on the AIQR page (e.g. Menu, New Collection) plus 4 sample items. `LOGO` = brand-style tile icons (YouTube, Threads and X appear as tiles only).
 - `SV` = supported services. **Only show features the real product supports.**
 
 ## Brand / design rules
