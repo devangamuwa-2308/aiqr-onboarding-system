@@ -1,6 +1,6 @@
 # AIQR – cinematic business onboarding
 
-A mobile-first, 7-scene onboarding experience for AIQR: choose your business, personalise it, watch the problem story, try the phone demo, compare before/after, and finish at a personalised call to action.
+A mobile-first, 6-scene onboarding experience for AIQR: choose your business, personalise it, watch the problem story, try the phone demo, and finish at a personalised call to action.
 
 ## Run locally
 Open `index.html` in a browser. No build step. Serve the folder with any static host (for example `python3 -m http.server`), or import this repo into Vercel as a static project with no build step.
