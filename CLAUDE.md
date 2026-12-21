@@ -12,21 +12,21 @@ A business owner picks their industry, types their business name (it appears liv
 - `index.html`: the whole app. HTML + CSS + vanilla JS, no build step, no dependencies.
 - `aiqr-logo.webp`: AIQR gradient emblem (header, QR stand, favicon).
 - `amuwa-logo.webp`: Amuwa logo, in the centre of every QR.
-- `shops/day/<name>.webp`, `shops/night/<name>.webp`: 18 storefronts (light and dark versions, 900×900).
+- `shops/day/<name>.webp`, `shops/night/<name>.webp`: 15 storefronts (light and dark versions, 900×900), one per industry: jewellery, salon, cafe, restaurant, bakery, fashion, clinic, pharmacy, realestate, automobile, carwash, kirana, education, gym, other.
 - `README.md`: setup notes.
 
 ## Constraints
 - If hosted on the Amuwa site, its `vercel.json` sets a strict CSP: only self-hosted scripts, styles and images plus inline code. Don't add CDN scripts, web fonts or remote images. The page uses the system font stack (SF Pro / Inter / system-ui) and Georgia for the welcome headline and signboards.
 
 ## Architecture (inside index.html)
-- **6 scenes** `<section class="scene" id="s0">` to `s5`: 0 Welcome · 1 Choose business · 2 Personalise · 3 Problem story (full-bleed night storefront, tap a problem chip to open a "Sound familiar?" card with "The AIQR fix" from `fixText()` and a "See it on the phone" button that opens that service in scene 4) · 4 One QR, multiple solutions (hub + phone demo; the scan plays by itself, then the AIQR page shows brand tiles and the industry button) · 5 Final CTA (three buttons in one row. "Create My AIQR" opens the `#fm` 3-step form: name, WhatsApp and email; address, city and state ("Aap ke customer aap ko kaise dhundhenge?"); logo, website, Instagram and Facebook links, extra links and a menu or catalogue upload. On submit it shows "Your information is stored with us." and saves the form in `localStorage` key `aiqr-form` (no backend yet, so files are stored by name only). "Packages" opens the `#pk` overlay with the three `PLANS`, a blank video frame under each, then a payment summary with UPI, card or net banking (`PAYM`); "Call us" dials `CALL_NUMBER`). (The before/after compare scene was removed on request.)
+- **6 scenes** `<section class="scene" id="s0">` to `s5`: 0 Welcome · 1 Choose business · 2 Personalise · 3 Problem story (full-bleed night storefront, tap a problem chip to open a "Sound familiar?" card with "The AIQR fix" from `fixText()` and a "See it on the phone" button that opens that service in scene 4) · 4 One QR, multiple solutions (9 feature icons evenly on a ring around the stand; phone demo from the customer's view: the scan plays by itself, then `runDemo()` taps Instagram and Follow, Facebook and Follow, a 5-star Google review and the website, with a finger marker `tapAt()`. A real tap stops it; "Replay customer demo" restarts it) · 5 Final CTA (three buttons in one row. "Create My AIQR" opens the `#fm` 3-step form: name, WhatsApp and email; address, city and state ("Aap ke customer aap ko kaise dhundhenge?"); logo, website, Instagram and Facebook links, extra links and a menu or catalogue upload. On submit it shows "Your information is stored with us." and saves the form in `localStorage` key `aiqr-form` (no backend yet, so files are stored by name only). "Packages" opens the `#pk` overlay with the three `PLANS`, a blank video frame under each, then a payment summary with UPI, card or net banking (`PAYM`); "Call us" dials `CALL_NUMBER`). (The before/after compare scene was removed on request.)
 - Each scene has its own `<style>` block above its HTML. Shared tokens are in `:root` (mint and cream palette) and `[data-theme=dark]` overrides.
 - Navigation: `go(i)`, `next()`, `chrome()`, `enter[i]` per scene, `can(i)` gates scene 2+ (industry) and 3+ (valid name). Only Back/Next, the progress bar and arrow keys change scenes (no wheel or swipe paging).
-- State: `S = {scene, ind, name}` saved to `localStorage` key `aiqr-onb` on every change and scene (`save()`), and from the footer "Save & resume later" button (shown from scene 2 on). A returning visitor lands on the welcome screen with a "Welcome back" card (`showResume`) offering Continue (to the saved step) or Start over. Theme saved in `aiqr-theme` (`dark` default, `light`).
+- State: `S = {scene, ind, name}` saved to `localStorage` key `aiqr-onb` on every change and scene (`save()`), and from the footer "Save & resume later" button (shown from scene 2 on). A returning visitor lands on the welcome screen with a "Welcome back" card (`showResume`) offering Continue (to the saved step) or Start over. Theme saved in `aiqr-theme` (`dark` default, `light`); the header slider `#theme` shows the other theme's icon.
 - Timed animations use `later(fn, ms)`; `clearT()` cancels them. `RM` = prefers-reduced-motion.
 
 ## Industry configuration
-- `IND` array: one object per industry: `id, shop, name, sample, book, problems[] {i, t, s, c (chip label), d (card description)}, lines[]` (hotel still has the older `c/o/draw()` vector drawing because it has no storefront).
+- `IND` array: one object per industry: `id, shop, name, sample, book, problems[] {i, t, s, c (chip label), d (card description)}, lines[]` (15 industries, in the order of the storefront pack; Car Wash added, Hotel, Electronics, Creative Studio, Footwear, Hardware and Sweet Shop removed).
 - `shop` names a picture in `shops/`. `SHOP[name].day|night = {b:[x,y,w,h] sign box in % of the picture, t/m/e plate colours, f letter colour}`. The customer's name is painted on that sign; category cards show it blank.
 - Dark theme uses night storefronts everywhere; light theme uses day storefronts, and night ones in the problem story.
 - `EXTRA[id]` = the industry button on the AIQR page (e.g. Menu, New Collection) plus 4 sample items. `LOGO` = brand-style tile icons (YouTube, Threads and X appear as tiles only). Follow on the Instagram and Facebook demos follows by itself after a second and shows a "You started following <name>" toast (`ptoast`).
@@ -39,8 +39,7 @@ A business owner picks their industry, types their business name (it appears liv
 
 ## Open items
 1. Set `PAY_URL` (payment page, adds `?plan=&amount=&category=&name=`) and `CALL_NUMBER` at the top of the script, and each plan's video link in `PLANS[].v`. Connect the Create My AIQR form to a backend (form data is only in the visitor's browser for now). `SETUP_URL` and the old summary sheet are unused.
-2. Hotel needs a storefront picture.
-3. Problem lines for Creative Studio, Footwear, Hardware and Sweet Shop are drafts (the other new industries were researched).
+2. Car Wash problem lines are drafts (the other industries were researched).
 
 ## How to check changes
 Open `index.html` through a local server (`python3 -m http.server`) and click through all 6 scenes at 390×844 and 1440×900, in light and dark, with reduced motion on. Watch for console errors and horizontal overflow.
